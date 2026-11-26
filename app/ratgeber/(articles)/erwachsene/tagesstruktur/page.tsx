@@ -4,6 +4,7 @@ import AdultArticleShell from '@/components/AdultArticleShell'
 import ToolCard from '@/components/tools/ToolCard'
 import EisenhowerMatrix from '@/components/tools/EisenhowerMatrix'
 import { defaultMetadata } from '@/lib/seo'
+import { adultGuidePages } from '@/lib/adultGuide'
 
 const PATH = '/ratgeber/erwachsene/tagesstruktur'
 
@@ -44,6 +45,8 @@ export default function TagesstrukturPage() {
       readingTime="6 min"
       faq={faq}
       next={{ href: '/ratgeber/erwachsene/bewegung', label: 'Bewegung und Sport' }}
+      begleiterText="Deinen Tag besser strukturieren? Der ADHaSi Begleiter bietet Fokus-Timer, Eisenhower-Matrix und Aufgaben-Zerleger für einen strukturierten Alltag mit ADHS. Kostenlos laden, nur für iPhone und iPad."
+      related={adultGuidePages.filter((p) => ['bewegung', 'visualisierung'].includes(p.slug))}
       tool={
         <ToolCard
           id="eisenhower-matrix"

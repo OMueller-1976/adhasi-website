@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import AdultArticleShell from '@/components/AdultArticleShell'
 import ToolCard from '@/components/tools/ToolCard'
 import { defaultMetadata } from '@/lib/seo'
+import { adultGuidePages } from '@/lib/adultGuide'
 
 const PATH = '/ratgeber/erwachsene/achtsamkeit'
 
@@ -44,6 +45,8 @@ export default function AchtsamkeitPage() {
       faq={faq}
       prev={{ href: '/ratgeber/erwachsene/visualisierung', label: 'Visualisierung' }}
       next={{ href: '/ratgeber/erwachsene/selbstakzeptanz', label: 'Selbstakzeptanz' }}
+      begleiterText="Zur Ruhe kommen? Der ADHaSi Begleiter bietet geführte Atemübungen (4·6, Box-Atmung, 4·7·8), die dir in wenigen Minuten helfen. Kostenlos laden, nur für iPhone und iPad."
+      related={adultGuidePages.filter((p) => ['selbstakzeptanz', 'bewegung'].includes(p.slug))}
       tool={
         <ToolCard
           id="achtsamkeits-uebungen"

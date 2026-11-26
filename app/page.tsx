@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import StoreButtons from '@/components/StoreButtons'
 import Hero from '@/components/Hero'
@@ -71,6 +72,63 @@ export default function HomePage() {
       </div>
 
       <FeatureGrid />
+
+      {/* ADHaSi Begleiter – für Erwachsene mit ADHS */}
+      <section className="py-16 sm:py-20 bg-adhasi-orange-50 border-y border-adhasi-border" aria-labelledby="begleiter-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row gap-12 items-center">
+          <div className="flex-1 text-center lg:text-left">
+            <p className="text-xs font-semibold uppercase tracking-widest text-adhasi-orange mb-3">
+              Für Erwachsene mit ADHS
+            </p>
+            <h2
+              id="begleiter-heading"
+              className="font-heading text-3xl sm:text-4xl font-bold text-neutral-900 mb-4"
+            >
+              ADHaSi Begleiter – Dein Alltagshelfer bei ADHS
+            </h2>
+            <p className="font-body text-neutral-600 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Die iOS-App für Erwachsene mit ADHS: Aufgaben zerlegen, fokussiert arbeiten, zur Ruhe kommen.
+              Kostenlos laden, Pro einmalig freischalten.
+            </p>
+            <a
+              href="https://apps.apple.com/de/app/adhasi-begleiter/id6822344630"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ADHaSi Begleiter im App Store herunterladen"
+              className="inline-block"
+            >
+              <Image
+                src="/badge-appstore.svg"
+                alt="Laden im App Store"
+                width={140}
+                height={42}
+              />
+            </a>
+            <div className="mt-3 flex flex-col items-center lg:items-start gap-1">
+              <p className="font-body text-xs text-neutral-400">Nur für iPhone und iPad</p>
+              <Link
+                href="/begleiter"
+                className="font-body text-sm font-semibold text-adhasi-orange hover:underline"
+              >
+                Mehr zur App →
+              </Link>
+            </div>
+          </div>
+          <div className="flex-shrink-0 w-full lg:w-80 bg-white border border-adhasi-border rounded-2xl p-6 shadow-sm">
+            <p className="font-heading font-bold text-lg text-neutral-900 mb-4">Was der Begleiter kann</p>
+            <ul className="space-y-3 font-body text-sm text-neutral-600">
+              {[
+                '🧩 Aufgaben in kleine Schritte zerlegen',
+                '⏱️ Fokussiert arbeiten mit Pomodoro-Timer',
+                '🧘 Zur Ruhe kommen mit Atemübungen',
+                '📋 Tagesstruktur sichtbar machen',
+              ].map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* Trust Badges */}
       <section className="py-12 bg-white border-y border-adhasi-border" aria-label="Vertrauensmerkmale">

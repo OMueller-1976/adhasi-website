@@ -2,8 +2,9 @@ import Link from 'next/link'
 import StructuredData from '@/components/StructuredData'
 import ArticleCTA from '@/components/ArticleCTA'
 import ArticleInternalLinks from '@/components/ArticleInternalLinks'
+import BegleiterCta from '@/components/BegleiterCta'
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
-import { adultGuidePages, ADULT_GUIDE_HUB } from '@/lib/adultGuide'
+import { adultGuidePages, ADULT_GUIDE_HUB, type AdultGuidePage } from '@/lib/adultGuide'
 
 interface Faq {
   question: string
@@ -28,6 +29,8 @@ interface AdultArticleShellProps {
   prev?: NavLink
   next?: NavLink
   tool?: React.ReactNode
+  begleiterText?: string
+  related?: AdultGuidePage[]
   children: React.ReactNode
 }
 
@@ -44,6 +47,8 @@ export default function AdultArticleShell({
   prev,
   next,
   tool,
+  begleiterText,
+  related,
   children,
 }: AdultArticleShellProps) {
   const breadcrumb = isHub
@@ -126,25 +131,51 @@ export default function AdultArticleShell({
             sprechen Sie bitte mit einer Ärztin, einem Arzt oder einer Psychotherapeutin bzw. einem
             Psychotherapeuten.
           </aside>
+          <BegleiterCta text={begleiterText} />
         </div>
       </article>
 
-      <div className="bg-surface py-8 border-t border-adhasi-border">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <p className="font-body text-sm text-neutral-500 mb-4">Mehr aus dem Bereich Für Erwachsene:</p>
-          <div className="flex flex-wrap gap-3">
-            {!isHub && (
-              <Link href={ADULT_GUIDE_HUB} className="text-adhasi-green underline text-sm font-semibold">
-                Übersicht: Tipps für Erwachsene mit ADHS
-              </Link>
-            )}
-            {others.map((p) => (
-              <Link key={p.href} href={p.href} className="text-adhasi-green underline text-sm font-semibold">
-                {p.title}
-              </Link>
-            ))}
+      {/* Das könnte dich auch interessieren */}
+      {related && related.length > 0 && (
+        <div className="bg-surface py-8 border-t border-adhasi-border">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6">
+            <p className="font-body font-semibold text-sm text-neutral-700 mb-4">Das könnte dich auch interessieren:</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {related.map((p) => (
+                <Link
+                  key={p.href}
+                  href={p.href}
+                  className="group flex gap-3 rounded-xl border border-adhasi-border bg-white p-4 hover:border-adhasi-orange hover:shadow-sm transition-all"
+                >
+                  <span className="text-xl flex-shrink-0">{p.icon}</span>
+                  <span>
+                    <span className="block font-body font-semibold text-sm text-neutral-900 group-hover:text-adhasi-orange transition-colors">
+                      {p.title}
+                    </span>
+                    <span className="block font-body text-xs text-neutral-500 mt-0.5 leading-relaxed line-clamp-2">
+                      {p.teaser}
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
-          <Link href="/arbeitsblaetter" className="block mt-4 text-sm text-neutral-500 hover:text-neutral-700">
+        </div>
+      )}
+
+      <div className="bg-surface py-6 border-t border-adhasi-border">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          {!isHub && (
+            <Link href={ADULT_GUIDE_HUB} className="block text-adhasi-green underline text-sm font-semibold mb-2">
+              ← Übersicht: Tipps für Erwachsene mit ADHS
+            </Link>
+          )}
+          {!related && others.map((p) => (
+            <Link key={p.href} href={p.href} className="block text-adhasi-green underline text-sm font-semibold mb-1">
+              {p.title}
+            </Link>
+          ))}
+          <Link href="/arbeitsblaetter" className="block mt-3 text-sm text-neutral-500 hover:text-neutral-700">
             → Kostenlose Arbeitsblätter
           </Link>
           <Link href="/ratgeber/hilfsorganisationen" className="block mt-1 text-sm text-neutral-500 hover:text-neutral-700">

@@ -41,6 +41,7 @@ export default function ErwachseneHubPage() {
       readingTime="4 min"
       faq={faq}
       isHub
+      related={adultGuidePages.filter((p) => ['tagesstruktur', 'visualisierung', 'achtsamkeit'].includes(p.slug))}
     >
       <h2>ADHS im Erwachsenenalter: Was sich verändert</h2>
       <p>

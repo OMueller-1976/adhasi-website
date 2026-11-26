@@ -1,8 +1,11 @@
+import React from 'react'
 import Link from 'next/link'
 import StructuredData from '@/components/StructuredData'
 import WaitlistForm from './WaitlistForm'
 import { defaultMetadata, breadcrumbJsonLd } from '@/lib/seo'
 import type { Metadata } from 'next'
+
+const BEGLEITER_BANNER_HREF = '/ratgeber/erwachsene'
 
 export const metadata: Metadata = defaultMetadata({
   title: 'ADHS Ratgeber für Eltern – Tipps, Methoden & Hilfe',
@@ -159,23 +162,36 @@ export default function RatgeberPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {articles.map((a) => (
-              <Link
-                key={a.href}
-                href={a.href}
-                className="group bg-white rounded-2xl border border-adhasi-border p-6 hover:shadow-md transition-shadow flex flex-col h-full"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-2xl">{a.icon}</span>
-                  <span className="text-xs text-neutral-400">{a.readingTime}</span>
-                </div>
-                <h2 className="font-heading text-xl font-semibold text-neutral-900 group-hover:text-adhasi-green transition-colors leading-snug mb-2">
-                  {a.title}
-                </h2>
-                <p className="font-body text-sm text-neutral-500 leading-relaxed flex-1 line-clamp-2">{a.teaser}</p>
-                <span className="text-adhasi-green font-body font-semibold text-sm mt-4">
-                  Weiterlesen →
-                </span>
-              </Link>
+              <React.Fragment key={a.href}>
+                <Link
+                  href={a.href}
+                  className="group bg-white rounded-2xl border border-adhasi-border p-6 hover:shadow-md transition-shadow flex flex-col h-full"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-2xl">{a.icon}</span>
+                    <span className="text-xs text-neutral-400">{a.readingTime}</span>
+                  </div>
+                  <h2 className="font-heading text-xl font-semibold text-neutral-900 group-hover:text-adhasi-green transition-colors leading-snug mb-2">
+                    {a.title}
+                  </h2>
+                  <p className="font-body text-sm text-neutral-500 leading-relaxed flex-1 line-clamp-2">{a.teaser}</p>
+                  <span className="text-adhasi-green font-body font-semibold text-sm mt-4">
+                    Weiterlesen →
+                  </span>
+                </Link>
+                {a.href === BEGLEITER_BANNER_HREF && (
+                  <div className="md:col-span-2 lg:col-span-3 flex items-center gap-3 rounded-xl border border-adhasi-orange bg-adhasi-orange-50 px-4 py-3">
+                    <span className="text-lg flex-shrink-0">📱</span>
+                    <p className="font-body text-sm text-neutral-700">
+                      <span className="font-semibold text-adhasi-orange">Passend dazu:</span>{' '}
+                      ADHaSi Begleiter, die iOS-App für Erwachsene mit ADHS.{' '}
+                      <Link href="/begleiter" className="font-semibold text-adhasi-orange hover:underline">
+                        Mehr erfahren →
+                      </Link>
+                    </p>
+                  </div>
+                )}
+              </React.Fragment>
             ))}
           </div>
         </div>

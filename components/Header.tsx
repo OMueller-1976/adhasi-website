@@ -99,6 +99,12 @@ export default function Header() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/begleiter" className="block rounded-xl px-3 py-2.5 hover:bg-surface transition-colors">
+                    <span className="font-body font-semibold text-sm text-neutral-900 block">ADHaSi Begleiter</span>
+                    <span className="font-body text-xs text-neutral-500">Alltagshelfer für Erwachsene mit ADHS</span>
+                  </Link>
+                </li>
+                <li>
                   <Link href="/adhs-app" className="block rounded-xl px-3 py-2.5 hover:bg-surface transition-colors">
                     <span className="font-body font-semibold text-sm text-neutral-900 block">ADHS App für Kinder</span>
                     <span className="font-body text-xs text-neutral-500">Was die App leistet</span>
@@ -243,6 +249,7 @@ export default function Header() {
             {appOpen && (
               <div className="pl-3 pb-2 flex flex-col gap-1 border-l-2 border-adhasi-border ml-1">
                 <Link href="/app" className="block font-body text-sm text-neutral-600 hover:text-neutral-900 py-1" onClick={closeMobile}>ADHaSi App</Link>
+                <Link href="/begleiter" className="block font-body text-sm text-neutral-600 hover:text-neutral-900 py-1" onClick={closeMobile}>ADHaSi Begleiter</Link>
                 <Link href="/adhs-app" className="block font-body text-sm text-neutral-600 hover:text-neutral-900 py-1" onClick={closeMobile}>ADHS App für Kinder</Link>
                 <Link href="/adhs-uebungen" className="block font-body text-sm text-neutral-600 hover:text-neutral-900 py-1" onClick={closeMobile}>ADHS Übungen</Link>
               </div>

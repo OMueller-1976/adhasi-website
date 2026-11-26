@@ -4,6 +4,7 @@ import AdultArticleShell from '@/components/AdultArticleShell'
 import ToolCard from '@/components/tools/ToolCard'
 import AufgabenZerleger from '@/components/tools/AufgabenZerleger'
 import { defaultMetadata } from '@/lib/seo'
+import { adultGuidePages } from '@/lib/adultGuide'
 
 const PATH = '/ratgeber/erwachsene/visualisierung'
 
@@ -45,6 +46,8 @@ export default function VisualisierungPage() {
       faq={faq}
       prev={{ href: '/ratgeber/erwachsene/bewegung', label: 'Bewegung' }}
       next={{ href: '/ratgeber/erwachsene/achtsamkeit', label: 'Achtsamkeit' }}
+      begleiterText="Große Aufgaben zerlegen? Der ADHaSi Begleiter bietet einen Aufgaben-Zerleger, der große Vorhaben in kleine, machbare Schritte aufteilt. Kostenlos laden, nur für iPhone und iPad."
+      related={adultGuidePages.filter((p) => ['tagesstruktur', 'achtsamkeit'].includes(p.slug))}
       tool={
         <ToolCard
           id="aufgaben-zerleger"

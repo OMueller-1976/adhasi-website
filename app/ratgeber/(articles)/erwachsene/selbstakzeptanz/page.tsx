@@ -4,6 +4,7 @@ import AdultArticleShell from '@/components/AdultArticleShell'
 import ToolCard from '@/components/tools/ToolCard'
 import StaerkenCheck from '@/components/tools/StaerkenCheck'
 import { defaultMetadata } from '@/lib/seo'
+import { adultGuidePages } from '@/lib/adultGuide'
 
 const PATH = '/ratgeber/erwachsene/selbstakzeptanz'
 
@@ -44,6 +45,8 @@ export default function SelbstakzeptanzPage() {
       readingTime="7 min"
       faq={faq}
       prev={{ href: '/ratgeber/erwachsene/achtsamkeit', label: 'Achtsamkeit' }}
+      begleiterText="Deine Stärken im Blick behalten? Der ADHaSi Begleiter enthält einen Stärken-Check und weitere Tools für einen strukturierteren Alltag mit ADHS. Kostenlos laden, nur für iPhone und iPad."
+      related={adultGuidePages.filter((p) => ['achtsamkeit', 'tagesstruktur'].includes(p.slug))}
       tool={
         <ToolCard
           id="staerken-check"

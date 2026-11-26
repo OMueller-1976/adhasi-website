@@ -4,6 +4,7 @@ import AdultArticleShell from '@/components/AdultArticleShell'
 import ToolCard from '@/components/tools/ToolCard'
 import FokusTimer from '@/components/tools/FokusTimer'
 import { defaultMetadata } from '@/lib/seo'
+import { adultGuidePages } from '@/lib/adultGuide'
 
 const PATH = '/ratgeber/erwachsene/bewegung'
 
@@ -45,6 +46,8 @@ export default function BewegungPage() {
       faq={faq}
       prev={{ href: '/ratgeber/erwachsene/tagesstruktur', label: 'Tagesstruktur' }}
       next={{ href: '/ratgeber/erwachsene/visualisierung', label: 'Visualisierung' }}
+      begleiterText="Fokussiert arbeiten in Blöcken? Der ADHaSi Begleiter enthält einen Fokus-Timer mit Pausenstruktur – für produktive Einheiten mit Bewegungspausen. Kostenlos laden, nur für iPhone und iPad."
+      related={adultGuidePages.filter((p) => ['tagesstruktur', 'visualisierung'].includes(p.slug))}
       tool={
         <ToolCard
           id="fokus-timer"

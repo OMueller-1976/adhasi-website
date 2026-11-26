@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: BASE_URL,                                                                          lastModified: new Date(), changeFrequency: 'weekly',  priority: 1.0 },
     { url: `${BASE_URL}/app`,                                                                 lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/begleiter`,                                                            lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/adhs-grundlagen`,                                                    lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/adhs-foerderung`,                                                    lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/adhs-eltern-tipps`,                                                  lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
