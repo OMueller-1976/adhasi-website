@@ -1,7 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import StructuredData from '@/components/StructuredData'
-import WaitlistForm from './WaitlistForm'
+import StoreButtons from '@/components/StoreButtons'
 import { defaultMetadata, breadcrumbJsonLd } from '@/lib/seo'
 import type { Metadata } from 'next'
 
@@ -206,7 +206,7 @@ export default function RatgeberPage() {
           <p className="font-body text-neutral-600 mb-6">
             ADHaSi setzt die Methoden aus diesem Ratgeber spielerisch um — KI-gestützt, werbefrei, DSGVO-konform.
           </p>
-          <WaitlistForm />
+          <StoreButtons />
         </div>
       </section>
     </>

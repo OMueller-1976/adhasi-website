@@ -133,7 +133,7 @@ const faqs = [
   },
   {
     q: 'Gibt es eine Android-Version?',
-    a: 'ADHaSi ist aktuell im Apple App Store verfügbar. Eine Android-Version für den Google Play Store ist in Entwicklung und erscheint in Kürze.',
+    a: 'Ja. ADHaSi ist sowohl im Apple App Store als auch im Google Play Store verfügbar.',
   },
 ]
 
@@ -156,7 +156,7 @@ export default function AppPage() {
           { question: 'Wie sicher sind die Daten meines Kindes?', answer: 'Alle Daten werden auf Servern in Europa gespeichert. Kinderdaten werden gemäß DSGVO Art. 8 geschützt — kein Tracking, kein Profiling, kein Datenverkauf.' },
           { question: 'Gibt es Werbung in der App?', answer: 'Nein. ADHaSi ist vollständig werbefrei. Es gibt keine Drittanbieter-Werbung und kein Behavioral Targeting.' },
           { question: 'Kann ich jederzeit kündigen?', answer: 'Ja. Das Abonnement kann jederzeit über den jeweiligen App Store (Apple oder Google Play) verwaltet und gekündigt werden. Keine Mindestlaufzeit beim Monatsplan.' },
-          { question: 'Gibt es eine Android-Version?', answer: 'ADHaSi ist aktuell im Apple App Store verfügbar. Eine Android-Version für den Google Play Store ist in Entwicklung und erscheint in Kürze.' },
+          { question: 'Gibt es eine Android-Version?', answer: 'Ja. ADHaSi ist sowohl im Apple App Store als auch im Google Play Store verfügbar.' },
         ])}
       />
 

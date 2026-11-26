@@ -1,5 +1,8 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import StoreButtons from './StoreButtons'
+
+const BEGLEITER_URL = 'https://apps.apple.com/de/app/adhasi-begleiter/id6822344630'
 
 export default function Hero() {
   return (
@@ -24,6 +27,33 @@ export default function Hero() {
           </p>
 
           <StoreButtons />
+
+          {/* Begleiter-Teaser */}
+          <div className="mt-6 pt-5 border-t border-adhasi-border flex flex-col sm:flex-row sm:items-center gap-3 justify-center lg:justify-start">
+            <span className="font-body text-xs text-neutral-400 whitespace-nowrap">
+              Für Erwachsene mit ADHS: jetzt im App Store
+            </span>
+            <a
+              href={BEGLEITER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ADHaSi Begleiter im App Store laden"
+              className="inline-block flex-shrink-0"
+            >
+              <Image
+                src="/badge-appstore.svg"
+                alt="ADHaSi Begleiter im App Store laden"
+                width={110}
+                height={33}
+              />
+            </a>
+            <Link
+              href="/begleiter"
+              className="font-body text-xs font-semibold text-adhasi-orange hover:underline whitespace-nowrap"
+            >
+              Mehr zum ADHaSi Begleiter →
+            </Link>
+          </div>
         </div>
 
         {/* Logo illustration */}
